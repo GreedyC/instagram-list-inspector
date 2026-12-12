@@ -1,0 +1,39 @@
+name: Bug report
+description: A reproducible demo, helper or live observation problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic examples or redacted steps. Do not upload participant lists, session material or private screenshots."
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit
+      placeholder: "v0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: "OS, Python version, Codex/Claude surface and available browser tool, if relevant."
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Where did it happen?
+      options:
+        - Offline synthetic demo
+        - Report helper
+        - Live browser observation
+        - Installation or skill discovery
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and observed result
+      description: "Include the expected result and a small synthetic reproduction where possible."
+    validations:
+      required: true

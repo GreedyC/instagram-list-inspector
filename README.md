@@ -11,19 +11,44 @@ The skill can compare followers and following across accounts, find mutuals and 
 - An Instagram account with legitimate access to the specific lists you ask to inspect.
 - Your own judgment about applicable Instagram terms, privacy rules, and permissions. No password, session-cookie copy, ZIP export, or CLI setup is required by the skill.
 
-## Install and use
+## First report in a few minutes
 
-Clone this repository into your personal Codex skills directory so that `SKILL.md` is inside the `instagram-list-inspector` folder:
+**Try the report before connecting Instagram:** download the
+[English demo](https://github.com/GreedyC/instagram-list-inspector/releases/download/v0.2.0/instagram-list-inspector-demo-en.html)
+or [Türkçe demo](https://github.com/GreedyC/instagram-list-inspector/releases/download/v0.2.0/instagram-list-inspector-demo-tr.html)
+and open the HTML file in your browser. All observations are invented; no login,
+Python or upload is needed to view the prebuilt demo.
 
-```bash
-git clone https://github.com/GreedyC/instagram-list-inspector.git "$HOME/.codex/skills/instagram-list-inspector"
+Then follow **[Your first report](QUICKSTART.md)** for ZIP/Git installation,
+Windows/macOS/Linux commands, client setup and troubleshooting.
+
+| Client | Personal skill folder | Demo request |
+| --- | --- | --- |
+| Codex | `~/.agents/skills/instagram-list-inspector` | `$instagram-list-inspector Create the offline synthetic demo report without opening Instagram.` |
+| Claude Code | `~/.claude/skills/instagram-list-inspector` | `/instagram-list-inspector Create the offline synthetic demo report without opening Instagram.` |
+
+[Download the v0.2.0 skill ZIP](https://github.com/GreedyC/instagram-list-inspector/releases/download/v0.2.0/instagram-list-inspector-v0.2.0.zip),
+extract its `instagram-list-inspector` folder into your client's skills directory,
+and refresh skill discovery. Keep the folder's scripts, assets and references.
+
+For a real comparison, give two of your own post/Reel URLs, the topic labels and
+one question. For example: “Compare observed likers and commenters on these two
+posts; show shared participants and collection limits.” Browser access is checked
+separately; you handle any login/verification prompts yourself.
+
+## Regenerate the offline demo
+
+From a repository checkout or extracted skill, with Python 3.10+:
+
+```sh
+python3 scripts/demo.py --open
+python3 scripts/demo.py --language tr --open
 ```
 
-For Claude Code, clone into `~/.claude/skills/instagram-list-inspector` instead. The shared entrypoint routes separately for each client. Restart or refresh skill discovery if needed, then ask for a specific comparison, for example:
-
-> `$instagram-list-inspector` Compare the accounts followed by @account_a and @account_b. Show the shared handles and tell me whether both lists were complete.
-
-The browser may request login, verification, or CDP approval. Complete those prompts yourself. The skill does not ask you to reveal credentials. If browser/CDP access is unavailable, it reports the limitation instead of claiming a complete result.
+On Windows use `py -3`. Omit `--open` to only generate files. The command prints a
+fresh HTML/aggregate JSON location and never connects to Instagram. The example
+contains two posts and one Reel, partial coverage, topic overlap and a missing
+commenter list so you can inspect what the numbers mean.
 
 ## Privacy and limitations
 
@@ -40,7 +65,7 @@ This project is licensed under MIT; that license does not grant rights to Instag
 
 Bu proje, Codex içinde çalışan bir **skill**: erişebildiğin Instagram takipçi/takip edilen ve gönderi-Reels beğenen listelerini karşılaştırır. Ortak hesapları, karşılıklı takibi, geri takip etmeyenleri ve tarihli kayıtlar arasındaki değişimleri gösterebilir. Eksik veri varsa bunu açıkça söyler; “listede görünmedi” sonucunu “kesinlikle yok” diye sunmaz.
 
-Kurulum için yukarıdaki `git clone` komutunu kullan. Ardından örneğin şunu yaz:
+Kurulum ve ilk rapor için [başlangıç rehberini](QUICKSTART.md#türkçe-başlangıç) kullan. Codex için örnek:
 
 > `$instagram-list-inspector` @hesap_a ile @hesap_b'nin ortak takip ettiklerini bul; iki listenin de kapsamını belirt.
 
@@ -65,3 +90,14 @@ See [creator-analysis.md](references/creator-analysis.md) for the normalized inp
 comment-scope rules and agent workflow. New features are verified with synthetic
 fixtures; that is not a claim that Instagram currently exposes every requested
 list or that live multi-account collection has been validated.
+
+## Development and releases
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/build_release.py --output /tmp/instagram-list-inspector-v0.2.0.zip
+```
+
+The installable ZIP contains one skill folder with its runtime resources.
+[Contributing](CONTRIBUTING.md) explains reporting, privacy and local checks.
+[Changelog](CHANGELOG.md) distinguishes released behavior from live access claims.

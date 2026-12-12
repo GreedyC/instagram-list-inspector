@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "title": "Synthetic demo · Coffee posts and Reels",
+  "question": "Invented posts and accounts only; no Instagram login or collection. Compare the observed Coffee and Coding participants. Try a topic filter, search and inline evidence.",
+  "captures": [
+    {
+      "key": "coffee-post-likes",
+      "kind": "likers",
+      "source_url": "https://www.instagram.com/p/SYNTHETIC_COFFEE_POST/",
+      "topic": "Coffee",
+      "captured_at_utc": "2026-12-01T12:00:00Z",
+      "coverage": "partial",
+      "displayed_total": 8,
+      "end_evidence": "not_observed",
+      "stop_reason": "user_stopped",
+      "members": [
+        {
+          "id": "90000000001",
+          "username": "synthetic_person_1"
+        },
+        {
+          "id": "90000000002",
+          "username": "synthetic_person_2"
+        },
+        {
+          "id": "90000000003",
+          "username": "synthetic_person_3"
+        },
+        {
+          "id": "90000000004",
+          "username": "synthetic_person_4"
+        },
+        {
+          "id": "90000000005",
+          "username": "synthetic_person_5"
+        }
+      ]
+    },
+    {
+      "key": "coffee-post-comments",
+      "kind": "commenters",
+      "source_url": "https://www.instagram.com/p/SYNTHETIC_COFFEE_POST/",
+      "topic": "Coffee",
+      "captured_at_utc": "2026-12-01T12:05:00Z",
+      "coverage": "partial",
+      "displayed_total": null,
+      "displayed_comment_total": 5,
+      "end_evidence": "not_observed",
+      "stop_reason": "user_stopped",
+      "comment_scope": "visible_subset",
+      "comments": [
+        {
+          "id": "synthetic_coffee-post-comments_0",
+          "author": {
+            "id": "90000000001",
+            "username": "synthetic_person_1"
+          },
+          "is_reply": false
+        },
+        {
+          "id": "synthetic_coffee-post-comments_1",
+          "author": {
+            "id": "90000000006",
+            "username": "synthetic_person_6"
+          },
+          "is_reply": false
+        }
+      ]
+    },
+    {
+      "key": "coffee-reel-likes",
+      "kind": "likers",
+      "source_url": "https://www.instagram.com/reel/SYNTHETIC_COFFEE_REEL/",
+      "topic": "Coffee",
+      "captured_at_utc": "2026-12-01T12:00:00Z",
+      "coverage": "end_and_count_match",
+      "displayed_total": 3,
+      "end_evidence": "explicit_pagination_end",
+      "stop_reason": "normal_end",
+      "members": [
+        {
+          "id": "90000000001",
+          "username": "synthetic_person_1"
+        },
+        {
+          "id": "90000000002",
+          "username": "synthetic_person_2"
+        },
+        {
+          "id": "90000000007",
+          "username": "synthetic_person_7"
+        }
+      ]
+    },
+    {
+      "key": "coding-post-likes",
+      "kind": "likers",
+      "source_url": "https://www.instagram.com/p/SYNTHETIC_CODING_POST/",
+      "topic": "Coding",
+      "captured_at_utc": "2026-12-01T12:00:00Z",
+      "coverage": "end_and_count_match",
+      "displayed_total": 3,
+      "end_evidence": "explicit_pagination_end",
+      "stop_reason": "normal_end",
+      "members": [
+        {
+          "id": "90000000002",
+          "username": "synthetic_person_2"
+        },
+        {
+          "id": "90000000008",
+          "username": "synthetic_person_8"
+        },
+        {
+          "id": "90000000009",
+          "username": "synthetic_person_9"
+        }
+      ]
+    },
+    {
+      "key": "coding-post-comments",
+      "kind": "commenters",
+      "source_url": "https://www.instagram.com/p/SYNTHETIC_CODING_POST/",
+      "topic": "Coding",
+      "captured_at_utc": "2026-12-01T12:05:00Z",
+      "coverage": "partial",
+      "displayed_total": null,
+      "displayed_comment_total": 4,
+      "end_evidence": "not_observed",
+      "stop_reason": "user_stopped",
+      "comment_scope": "visible_subset",
+      "comments": [
+        {
+          "id": "synthetic_coding-post-comments_0",
+          "author": {
+            "id": "90000000002",
+            "username": "synthetic_person_2"
+          },
+          "is_reply": false
+        },
+        {
+          "id": "synthetic_coding-post-comments_1",
+          "author": {
+            "id": "90000000010",
+            "username": "synthetic_person_10"
+          },
+          "is_reply": false
+        }
+      ]
+    }
+  ]
+}
