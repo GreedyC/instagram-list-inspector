@@ -23,7 +23,7 @@ Try these three actions:
    three rows.
 3. Open **View evidence / Kanıtı gör** on a row: observed counts, source totals
    and stopping reasons explain its coverage. A missing commenter list is
-   **Not collected / Toplanmadı**, not zero commenters.
+   shown as a dash (**—**), not zero commenters.
 
 The example has one Reel and two posts. Two known IDs repeat across the Coffee
 posts; one known ID appears across Coffee and Coding. The Coffee post's liker
