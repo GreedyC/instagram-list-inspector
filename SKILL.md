@@ -1,15 +1,21 @@
 ---
 name: instagram-list-inspector
-description: Analyze user-accessible Instagram followers, following, and post/Reels likers and commenters in a signed-in Codex or Claude browser; compare audiences and content topics, track dated changes, and create evidence-aware interactive reports.
+description: Compare user-accessible Instagram audiences, post/Reels likers and commenters in a signed-in Codex or Claude browser, with coverage-aware reports and an offline synthetic demo.
 ---
 
 # Instagram List Inspector (Codex and Claude)
 
 Handle the analysis in this task, without the Followloom CLI, a ZIP export, pasted lists, or a copied session cookie. The user supplies only target handles/post URLs and the question. For operation definitions, the snapshot contract, and report rules, read [analysis-playbook.md](references/analysis-playbook.md) before analyzing or saving data.
 
+## Offline first report
+
+When the user asks for a demo or example without live targets, read [first-report.md](references/first-report.md) and run the bundled synthetic demo if execution is available. No Instagram tab, account, browser integration or target handles are needed. Show the output path and explain the observed counts, missing lists and coverage limits. Open the local report with an available browser only when requested or useful to the demo. Synthetic source links are invented; do not navigate to them.
+
+This path is conditional on a demo request. A complete request about real accounts/posts continues through the live workflow below. If local execution is unavailable, offer the prebuilt demo from the linked release and explain that it has not been regenerated in this session.
+
 ## First-use orientation
 
-On an explicit invocation such as `$instagram-list-inspector`, give a short orientation **before browser actions**, in the user's language. Cover what the user can ask, the minimum input, the only possible handoffs, and the default output. Keep it conversational, not a long questionnaire. If the invocation contains no concrete target/task, briefly cover these capabilities and ask one question:
+On an explicit invocation (`$instagram-list-inspector` in Codex or `/instagram-list-inspector` in Claude Code), give a short orientation **before browser actions**, in the user's language. Cover what the user can ask, the minimum input, the only possible handoffs, and the default output. Keep it conversational, not a long questionnaire. If the invocation contains no concrete target/task, briefly cover these capabilities and ask one question:
 
 - Mutual following and non-follow-backs for one account.
 - Shared or distinct followers/following across accounts.
