@@ -93,7 +93,7 @@ In Claude Code:
 
 The agent uses `scripts/demo.py` from the installed skill. It creates a fresh
 temporary directory containing `demo.html` and an aggregate `demo.json`, then
-returns their paths. If the agent cannot execute local scripts, use step 1.
+returns their local file links. If the agent cannot execute local scripts, use step 1.
 Browser availability for opening the file is checked separately.
 
 To run the same demo yourself from an extracted skill or repository checkout:

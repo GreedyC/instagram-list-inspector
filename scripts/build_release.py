@@ -56,7 +56,7 @@ def main(argv=None):
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
-        print(build_archive(args.output))
+        print(build_archive(args.output).resolve().as_uri())
     except (OSError, ValueError) as exc:
         print(f"Release could not be built: {exc}", file=sys.stderr)
         return 2

@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -73,6 +74,33 @@ class FirstReportTests(unittest.TestCase):
                     self.assertNotIn("__REPORT_DATA__", html)
                     self.assertNotIn("90000000001", json.dumps(model))
                     self.assertTrue(all(not row["accounts"] for row in model["posts"]))
+
+    def test_cli_paths_work_in_a_legacy_ascii_console(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "İstanbul output"
+            for script, args, expected in (
+                (
+                    "demo.py",
+                    ["--output-dir", str(root / "demo")],
+                    root / "demo/demo.html",
+                ),
+                (
+                    "build_release.py",
+                    ["--output", str(root / "skill.zip")],
+                    root / "skill.zip",
+                ),
+            ):
+                with self.subTest(script=script):
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "scripts" / script), *args],
+                        text=True,
+                        capture_output=True,
+                        check=False,
+                        env={**os.environ, "PYTHONIOENCODING": "ascii"},
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertTrue(expected.is_file())
+                    self.assertIn(expected.resolve().as_uri(), result.stdout)
 
     def test_demo_refuses_either_existing_output_before_writing(self):
         with tempfile.TemporaryDirectory() as folder:

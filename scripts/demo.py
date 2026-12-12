@@ -65,10 +65,10 @@ def main(argv=None):
     print(
         f"{len(model['posts'])} posts/Reels, {len(model['topics'])} topics; aggregate report."
     )
-    print(f"HTML: {report}")
-    print(f"JSON: {exported}")
+    print(f"HTML: {report.as_uri()}")
+    print(f"JSON: {exported.as_uri()}")
     if args.open and not webbrowser.open(report.as_uri()):
-        print("Browser did not open automatically. Open the HTML path above.")
+        print("Browser did not open automatically. Open the HTML link above.")
     return 0
 
 
