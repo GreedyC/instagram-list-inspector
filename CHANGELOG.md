@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Reject symlinked parent directories in the release manifest before creating a
+  ZIP, preventing listed files from being read through a substituted directory.
+- Document untrusted browser content, the read-only collection boundary, export
+  privacy limits and vulnerability reporting.
+- Pin CI actions to verified commit SHAs and disable checkout credential persistence.
+
 ## 0.2.0 — 2026-12-12
 
 - Classify source URLs as posts or Reels in the analysis and report (contributed

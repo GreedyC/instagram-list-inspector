@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 from scripts.creator_report import analyze
-from scripts import demo
+from scripts import build_release, demo
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -168,6 +168,36 @@ class FirstReportTests(unittest.TestCase):
                             )
                         )
                         self.assertEqual(len(model["posts"]), 3)
+
+    def test_release_builder_rejects_symlinked_parent_directories(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            checkout = root / "checkout"
+            checkout.mkdir()
+            outside = root / "private"
+            outside.mkdir()
+            (outside / "fixture.json").write_text("private sentinel", encoding="utf-8")
+            internal = checkout / "real-assets"
+            internal.mkdir()
+            (internal / "fixture.json").write_text("public fixture", encoding="utf-8")
+            for target in (outside, internal):
+                with self.subTest(target=target):
+                    assets = checkout / "assets"
+                    try:
+                        assets.symlink_to(target, target_is_directory=True)
+                    except OSError as exc:
+                        self.skipTest(f"Directory symlinks are unavailable: {exc}")
+                    output = root / f"{target.name}.zip"
+                    try:
+                        with (
+                            mock.patch.object(build_release, "ROOT", checkout),
+                            mock.patch.object(build_release, "FILES", ("assets/fixture.json",)),
+                            self.assertRaisesRegex(ValueError, "symlinked"),
+                        ):
+                            build_release.build_archive(output)
+                        self.assertFalse(output.exists())
+                    finally:
+                        assets.unlink()
 
     def test_release_builder_refuses_to_replace_an_archive(self):
         with tempfile.TemporaryDirectory() as folder:

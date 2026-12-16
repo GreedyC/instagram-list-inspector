@@ -101,3 +101,8 @@ python3 scripts/build_release.py --output /tmp/instagram-list-inspector-v0.2.0.z
 The installable ZIP contains one skill folder with its runtime resources.
 [Contributing](CONTRIBUTING.md) explains reporting, privacy and local checks.
 [Changelog](CHANGELOG.md) distinguishes released behavior from live access claims.
+
+## Security and privacy
+
+See [SECURITY.md](SECURITY.md) for trust boundaries, export limits and private
+vulnerability reporting.
