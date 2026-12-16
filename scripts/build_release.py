@@ -15,6 +15,7 @@ FILES = (
     "QUICKSTART.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
+    "SECURITY.md",
     "LICENSE",
     "agents/openai.yaml",
     "assets/creator-report.html",
@@ -29,11 +30,12 @@ FILES = (
 
 
 def build_archive(output):
-    sources = [ROOT / name for name in sorted(FILES)]
+    root = ROOT.resolve()
+    sources = [root / name for name in sorted(FILES)]
     for path in sources:
-        if path.is_symlink() or not path.is_file():
+        if not path.is_file() or path.resolve() != path:
             raise ValueError(
-                f"Missing or symlinked release file: {path.relative_to(ROOT)}"
+                f"Missing or symlinked release file: {path.relative_to(root)}"
             )
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -42,7 +44,7 @@ def build_archive(output):
     with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sources:
             info = zipfile.ZipInfo(
-                f"{NAME}/{path.relative_to(ROOT).as_posix()}", (1980, 1, 1, 0, 0, 0)
+                f"{NAME}/{path.relative_to(root).as_posix()}", (1980, 1, 1, 0, 0, 0)
             )
             info.create_system = 3
             info.external_attr = 0o100644 << 16
